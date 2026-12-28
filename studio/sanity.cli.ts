@@ -5,11 +5,8 @@ export default defineCliConfig({
     projectId: 'deoat4mk',
     dataset: 'production'
   },
-  deployment: {
-    /**
-     * Enable auto-updates for studios.
-     * Learn more at https://www.sanity.io/docs/studio/latest-version-of-sanity#k47faf43faf56
-     */
-    autoUpdates: true,
-  },
+deployment: {
+  autoUpdates: true,
+  appId: 'c80377alz585thr9l5o443jx',
+},
 })
