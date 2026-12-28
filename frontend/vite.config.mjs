@@ -15,6 +15,12 @@ export default defineConfig({
       "/sanity-query": {
         target: "https://deoat4mk.api.sanity.io",
         changeOrigin: true,
+        configure: (proxy) => {
+  proxy.on('proxyReq', request => {
+    request.removeHeader('cookie');
+    request.removeHeader('authorization');
+  });
+},
         rewrite: path => path.replace(/^\/sanity-query/, "/v2025-02-19/data/query/production"),
       },
     },

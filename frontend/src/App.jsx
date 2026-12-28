@@ -74,7 +74,7 @@ export default function App() {
       <div className="header-inner">
         <a className="brand" href="#top" aria-label="Desktop Zombie home">DESKTOP ZOMBIE <span>// DTZ</span></a>
         <nav aria-label="Main navigation">
-          {headings.map((name,i)=><a key={name} href={'#'+name.toLowerCase()} className={i===0?'active':''}>{name}</a>)}
+          {headings.map((name,i)=><a key={name} href={name === 'About' ? '/pages/about' : '#'+name.toLowerCase()} className={i===0?'active':''}>{name}</a>)}
         </nav>
       </div>
     </header>

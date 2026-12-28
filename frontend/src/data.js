@@ -27,7 +27,7 @@ export async function getPublishedGallery(signal) {
   const base = import.meta.env.DEV
     ? '/sanity-query'
     : `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${dataset}`;
-  const response = await fetch(`${base}?${params}`,{signal,credentials:'omit'});
+  const response = await fetch(`${base}?${params}`,{signal,credentials: import.meta.env.DEV ? 'same-origin' : 'omit'});
   if(!response.ok) throw new Error(`Sanity query: HTTP ${response.status}`);
   const {result} = await response.json();
   if(!result || !Array.isArray(result.artwork) || !Array.isArray(result.collections)) throw new Error('Unexpected response');
@@ -58,3 +58,25 @@ export const statusLabels = {
   sold:'Sold',
   nfs:'Not for sale'
 };
+export async function getPublishedPage(slug, signal) {
+  const query = `*[_type == "page" && slug.current == $slug][0]{
+    title, heading, intro, sections[]{_key, heading, body}
+  }`;
+
+  const params = new URLSearchParams({
+    query,
+    perspective: 'published',
+    '$slug': JSON.stringify(slug)
+  });
+
+  const base = import.meta.env.DEV
+    ? '/sanity-query'
+    : `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${dataset}`;
+
+  const response = await fetch(`${base}?${params}`, {
+    signal, credentials: import.meta.env.DEV ? 'same-origin' : 'omit'
+  });
+  if (!response.ok) throw new Error('Page query failed');
+  const {result} = await response.json();
+  return result;
+}
