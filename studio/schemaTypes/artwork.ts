@@ -33,6 +33,22 @@ export const artwork = defineType({
       ],
     }),
     defineField({
+  name: 'additionalImages',
+  title: 'Additional images',
+  type: 'array',
+  of: [{
+    type: 'image',
+    options: {hotspot: true},
+    fields: [
+      defineField({
+        name: 'alt',
+        title: 'Alt text',
+        type: 'string',
+      }),
+    ],
+  }],
+}),
+    defineField({
       name: 'collection',
       title: 'Collection',
       type: 'reference',
@@ -68,6 +84,8 @@ export const artwork = defineType({
       type: 'string',
       options: {
         list: [
+          {title: 'Sculpted Original', value: 'sculpted-original'},
+          {title: 'Woodwork Original', value: 'woodwork-original'},
           {title: 'Original available', value: 'original-available'},
           {title: 'Print available', value: 'print-available'},
           {title: 'Original + print', value: 'both'},
