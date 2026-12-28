@@ -15,3 +15,34 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .detail-gallery{min-width:0;background:#101010;display:flex;flex-direction:column;justify-content:center;padding:0 0 15px;gap:10px}.detail-gallery .detail-image{height:clamp(220px,35vw,360px);min-height:0}.detail-gallery .detail-image img{width:100%;height:100%;object-fit:contain}.view-caption{padding:0 14px;font-size:12px;min-height:20px;color:var(--ivory);line-height:1.4}.detail-thumbnails{display:flex;gap:8px;overflow-x:auto;padding:3px 14px 6px;scroll-padding-inline:14px}.detail-thumbnail{flex:0 0 65px;width:65px;height:52px;background:#252522;border:1px solid #55544e;padding:3px;display:grid;place-items:center;cursor:pointer}.detail-thumbnail img{width:100%;height:100%;object-fit:contain;min-width:0}.detail-thumbnail[aria-pressed=true]{border:2px solid var(--green);padding:2px}.detail-thumbnail:hover,.detail-thumbnail:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
 @media(max-width:700px){.detail-gallery .detail-image{height:min(34vh,320px);max-height:none}.detail-thumbnail{flex-basis:60px;width:60px;height:48px}.detail-thumbnails{padding-bottom:8px}}
+.journal-page { max-width: 1050px; margin-inline: auto; }
+.journal-article { max-width: 780px; margin: 3rem auto; }
+.journal-article h1 { font-size: clamp(38px, 5vw, 66px); }
+.journal-article h2 { margin-top: 2rem; }
+.journal-article p { font-size: 17px; line-height: 1.75; margin: 1rem 0; }
+.journal-article img { margin: 1.5rem auto; border: 1px solid #44433f; }
+.journal-card { display: grid; grid-template-columns: 180px 1fr; gap: 12px 24px; padding: 28px 0; border-bottom: 1px solid #44433f; }
+.journal-card img { grid-column: 1; grid-row: 1 / span 2; }
+.journal-card h2, .journal-card p { grid-column: 2; margin: 0; }
+.journal-card h2 a:hover { color: #1df015; }
+@media (max-width: 600px) {
+  .journal-card { display: block; }
+  .journal-card img { margin-bottom: 1rem; }
+}
+  .journal-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.journal-body > :not(img) {
+  grid-column: 1 / -1;
+}
+.journal-body > img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  align-self: start;
+}
+@media (max-width: 600px) {
+  .journal-body { grid-template-columns: 1fr; }
+}

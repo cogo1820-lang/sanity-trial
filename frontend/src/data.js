@@ -80,3 +80,36 @@ export async function getPublishedPage(slug, signal) {
   const {result} = await response.json();
   return result;
 }
+async function fetchJournal(query, slug, signal) {
+  const params = new URLSearchParams({
+    query, perspective: 'published'
+  });
+  if (slug) params.set('$slug', JSON.stringify(slug));
+
+  const base = import.meta.env.DEV
+    ? '/sanity-query'
+    : `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${dataset}`;
+
+  const response = await fetch(`${base}?${params}`, {
+    signal,
+    credentials: import.meta.env.DEV ? 'same-origin' : 'omit'
+  });
+  if (!response.ok) throw new Error('Journal query failed');
+  return (await response.json()).result;
+}
+
+export function getPublishedPosts(signal) {
+  return fetchJournal(`*[_type == "post"]
+    | order(publishedAt desc){
+      _id, title, "slug":slug.current, excerpt, publishedAt,
+      "imageUrl":coverImage.asset->url, "alt":coverImage.alt
+    }`, null, signal);
+}
+
+export function getPublishedPost(slug, signal) {
+  return fetchJournal(`*[_type == "post" && slug.current == $slug][0]{
+    title, excerpt, publishedAt,
+    "imageUrl":coverImage.asset->url, "alt":coverImage.alt,
+    body[]{..., _type == "image" => {"imageUrl":asset->url}}
+  }`, slug, signal);
+}
