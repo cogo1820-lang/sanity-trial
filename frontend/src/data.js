@@ -113,3 +113,12 @@ export function getPublishedPost(slug, signal) {
     body[]{..., _type == "image" => {"imageUrl":asset->url}}
   }`, slug, signal);
 }
+export function getPublishedSiteSettings(signal) {
+  return fetchJournal(`
+    *[_type == "siteSettings" && _id == "siteSettings"][0]{
+      brandName, brandTag,
+      navigation[]{_key, label, target},
+      footerText
+    }
+  `, null, signal);
+}

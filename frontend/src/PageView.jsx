@@ -21,7 +21,7 @@ export default function PageView({slug}) {
   }, [slug]);
 
   return (
-    <main className="wrap below">
+    <main className="wrap below" id="main-content" tabIndex={-1}>
       <a className="outline" href="/">Back to Desktop Zombie</a>
       {state === 'loading' && <p>Loading page…</p>}
       {state === 'missing' && <h1>Page not found</h1>}

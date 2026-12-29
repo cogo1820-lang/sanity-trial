@@ -35,7 +35,7 @@ export default function JournalView({slug}) {
     return () => controller.abort();
   }, [slug]);
 
-  return <main className="wrap below journal-page">
+  return <main className="wrap below journal-page" id="main-content" tabIndex={-1}>
     <a className="outline" href={slug ? '/journal' : '/'}>
       {slug ? 'Back to Journal' : 'Back to Desktop Zombie'}
     </a>

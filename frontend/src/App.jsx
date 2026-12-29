@@ -3,7 +3,6 @@ import {ArrowRight, X, ArrowUpRight, ArrowsClockwise} from '@phosphor-icons/reac
 import {demoArtworks,getPublishedGallery,formatImage,statusLabels} from './data.js';
 import {getArtworkViews} from './artwork-views.js';
 
-const headings = ['Work','About','Journal','Contact'];
 
 function ArtworkImage({item,detail = false,width = 1000,decorative = false}) {
   const url=formatImage(item.imageUrl,width);
@@ -70,17 +69,7 @@ export default function App() {
   const statusText=live.state==='loading'?'Checking Sanity…':live.state==='error'?'Sanity temporarily unavailable':`Sanity connected · ${live.artwork.length} published ${live.artwork.length===1?'work':'works'}`;
   return <>
     <a className="skip" href="#work">Skip to artwork</a>
-    <header className="masthead" id="top">
-      <div className="header-inner">
-        <a className="brand" href="#top" aria-label="Desktop Zombie home">DESKTOP ZOMBIE <span>// DTZ</span></a>
-        <nav aria-label="Main navigation">
-          {headings.map((name,i)=><a key={name} href={name === 'About' ? '/pages/about'
-  : name === 'Journal' ? '/journal'
-  : '#'+name.toLowerCase()} className={i===0?'active':''}>{name}</a>)}
-        </nav>
-      </div>
-    </header>
-    <main>
+   <main id="main-content" tabIndex={-1}>
       <section className="hero" aria-labelledby="headline">
         <div className="hero-inner">
           <div className="hero-copy">
@@ -122,7 +111,6 @@ export default function App() {
       <section className="below wrap" id="journal"><span className="eyebrow small">FIELD NOTES</span><h2>From the workshop.</h2><p>Journal articles can be added in a future Sanity content model. This test gallery focuses on artwork and collections.</p></section>
       <section className="below wrap" id="contact"><span className="eyebrow small">GET IN TOUCH</span><h2>Find the artist.</h2><a className="outline" href="https://desktopzombie.com/" target="_blank" rel="noreferrer">Visit the current Desktop Zombie website <ArrowUpRight size={18}/></a><p>No form or purchase action is connected to this prototype.</p></section>
     </main>
-    <footer className="wrap">DESKTOP ZOMBIE <span>//</span> Anomaly Archive design prototype <a href="#top">Back to top</a></footer>
     <dialog ref={dialog} className="work-dialog" aria-labelledby="detail-title" onCancel={e=>{e.preventDefault();closeDetails();}} onClick={e=>{if(e.target===dialog.current)closeDetails();}}>
       {selected&&<div className="detail-inner">
         <button aria-label="Close artwork details" className="close" type="button" onClick={closeDetails}><X size={26}/></button>
