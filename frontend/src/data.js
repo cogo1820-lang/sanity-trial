@@ -60,8 +60,18 @@ export const statusLabels = {
 };
 export async function getPublishedPage(slug, signal) {
   const query = `*[_type == "page" && slug.current == $slug][0]{
-    title, heading, intro, sections[]{_key, heading, body}
-  }`;
+  title, heading, intro,
+  sections[]{_key, heading, body},
+  contentBlocks[]{
+    _key, _type, heading, body, imagePosition,
+    "image":image{"imageUrl":asset->url, alt, caption},
+    "artworks":artworks[]->{
+      _id, title, medium,
+      "imageUrl":mainImage.asset->url,
+      "alt":mainImage.alt
+    }
+  }
+}`;
 
   const params = new URLSearchParams({
     query,

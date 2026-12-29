@@ -26,5 +26,18 @@ export const page = defineType({
         ],
       })],
     }),
+      defineField({
+      name: 'contentBlocks',
+      title: 'Modular page content',
+      type: 'array',
+      of: [
+        defineArrayMember({type: 'textBlock'}),
+        defineArrayMember({type: 'imageBlock'}),
+        defineArrayMember({type: 'splitBlock'}),
+        defineArrayMember({type: 'galleryBlock'}),
+      ],
+    }),
+  
   ],
+  
 })

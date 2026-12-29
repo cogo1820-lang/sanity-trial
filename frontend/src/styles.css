@@ -46,3 +46,51 @@
 @media (max-width: 600px) {
   .journal-body { grid-template-columns: 1fr; }
 }
+.page-block .block-body {
+  white-space: pre-wrap;
+}
+.page-figure {
+  margin: 1.25rem 0;
+  min-width: 0;
+}
+.page-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+.page-figure figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.split-block {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: center;
+}
+.split-block.image-left .page-figure {
+  grid-column: 1;
+  grid-row: 1;
+}
+.split-block.image-left .split-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+.module-gallery .page-figure img {
+  aspect-ratio: 1.39;
+  object-fit: contain;
+  background: #191917;
+}
+@media (max-width: 700px) {
+  .split-block {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .split-block.image-left .page-figure,
+  .split-block.image-left .split-copy {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

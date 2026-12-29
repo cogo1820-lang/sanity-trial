@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {getPublishedPage} from './data.js';
+import PageBlocks from './PageBlocks.jsx';
 
 export default function PageView({slug}) {
   const [page, setPage] = useState(null);
@@ -37,6 +38,7 @@ export default function PageView({slug}) {
               <p style={{whiteSpace: 'pre-wrap'}}>{section.body}</p>
             </section>
           ))}
+          <PageBlocks blocks={page.contentBlocks} />
         </>
       )}
     </main>
