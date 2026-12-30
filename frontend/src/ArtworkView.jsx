@@ -35,6 +35,7 @@ usePageSeo(state === 'ready' ? work : null);
             <h1>{work.title}</h1>
             {work.description && <p>{work.description}</p>}
             <dl>
+            <dt>Artist</dt><dd>Cory Godnai</dd>
               {work.collection && <><dt>Collection</dt><dd>{work.collection}</dd></>}
               {work.medium && <><dt>Medium</dt><dd>{work.medium}</dd></>}
               {work.dimensions && <><dt>Dimensions</dt><dd>{work.dimensions}</dd></>}

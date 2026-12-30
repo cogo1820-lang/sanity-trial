@@ -7,7 +7,7 @@ export async function getRouteSeo(pathname) {
   const type = types[match[1]];
   const slug = decodeURIComponent(match[2]);
   const query = `*[_type == $type && slug.current == $slug][0]{
-    title, description, excerpt, intro,
+    title, description, excerpt, intro, medium, year,
     "imageUrl":coalesce(mainImage.asset->url, coverImage.asset->url),
     "alt":coalesce(mainImage.alt, coverImage.alt),
     seo{title, description, "imageUrl":shareImage.asset->url, "alt":shareImage.alt}
@@ -29,6 +29,31 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;',
   '"': '&quot;', "'": '&#39;'
 }[char]));
+
+function artworkJsonLd(record) {
+  if (!record?.title) return '';
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'VisualArtwork',
+    name: record.title,
+    creator: {
+      '@type': 'Person',
+      name: 'Cory Godnai'
+    }
+  };
+  if (record.description) data.description = record.description;
+  if (record.medium) data.artMedium = record.medium;
+  if (Number.isInteger(record.year)) data.dateCreated = String(record.year);
+  try {
+    const url = new URL(record.imageUrl);
+    if (url.protocol === 'https:' && url.hostname === 'cdn.sanity.io') {
+      data.image = url.href;
+    }
+  } catch {}
+
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  return `<script type="application/ld+json">${json}</script>`;
+}
 
 export function injectRouteSeo(html, {type, record}) {
   if (!record) return html;
@@ -57,7 +82,8 @@ export function injectRouteSeo(html, {type, record}) {
     meta('og:description', description),
     meta('og:type', type === 'post' ? 'article' : 'website'),
     meta('og:image', image),
-    meta('og:image:alt', image ? alt : '')
+    meta('og:image:alt', image ? alt : ''),
+type === 'artwork' ? artworkJsonLd(record) : ''
   ].join('\n');
 
   return html

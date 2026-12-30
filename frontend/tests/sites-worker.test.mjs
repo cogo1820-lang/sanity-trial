@@ -83,6 +83,12 @@ test('artwork routes return metadata and honest HTTP status', async (t) => {
     {headers: {accept: 'text/html'}});
   const found = await worker.fetch(request('walnut'), env);
   const html = await found.text();
+  const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+assert.ok(match, 'Artwork JSON-LD is present');
+const data = JSON.parse(match[1]);
+assert.equal(data['@type'], 'VisualArtwork');
+assert.equal(data.name, 'Walnut & Oak');
+assert.equal(data.creator.name, 'Cory Godnai');
   assert.equal(found.status, 200);
   assert.ok(html.includes('<title>Walnut &amp; Oak | Desktop Zombie</title>'));
   assert.ok(html.includes('noindex,nofollow'));
