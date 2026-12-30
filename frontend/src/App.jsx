@@ -10,7 +10,7 @@ function ArtworkImage({item,detail = false,width = 1000,decorative = false}) {
   return <img src={url} alt={decorative ? '' : item.alt || ''} loading={detail ? 'eager' : 'lazy'} decoding="async" />;
 }
 
-function ArtworkViews({item}) {
+export function ArtworkViews({item}) {
   const views=getArtworkViews(item);
   const [active,setActive]=useState(0);
   if(views.length<2) return <div className="detail-image"><ArtworkImage item={views[0] || item} detail/></div>;
@@ -27,7 +27,10 @@ function ArtworkViews({item}) {
 }
 
 export default function App() {
-  const [mode,setMode]=useState('preview');
+  const [mode,setMode]=useState(() =>
+  new URLSearchParams(window.location.search).get('gallery') === 'published'
+    ? 'published' : 'preview'
+);
   const [live,setLive]=useState({state:'loading',artwork:[],collections:[]});
   const [filter,setFilter]=useState('All');
   const [selected,setSelected]=useState(null);
@@ -91,12 +94,28 @@ export default function App() {
         {mode==='published' && live.state==='error' && <div className="gallery-state" role="status"><h3>Gallery connection unavailable</h3><p>Check your Sanity dataset visibility and authorized frontend origin. Your drafts have not been requested.</p><button onClick={()=>setRefresh(v=>v+1)} className="outline"><ArrowsClockwise size={17}/> Retry</button></div>}
         {mode==='published' && live.state==='ready' && filtered.length===0 && <div className="gallery-state" role="status"><h3>{filter==='All'?'The archive awaits.':'Nothing in this collection yet.'}</h3><p>{filter==='All'?'No published artworks in Sanity yet. Add and publish your own rights-cleared gallery images when ready.':'Choose another collection or add a published work to this one.'}</p><a className="outline" href="https://dtz.sanity.studio/" target="_blank" rel="noreferrer">Open Studio <ArrowUpRight size={17}/></a></div>}
         <div className="works-grid">
-          {filtered.map(item=><article key={item._id} className="work">
-            <button type="button" className="work-button" onClick={()=>setSelected(item)} aria-label={'View artwork: '+item.title}>
-              <div className="work-image"><ArtworkImage item={item}/></div>
-              <div className="work-caption"><h3>{item.title}</h3><p>{item.medium?'Medium: '+item.medium:'Medium not provided'}</p>{mode==='published' && statusLabels[item.status] && <small>{statusLabels[item.status]}</small>}</div>
-            </button>
-          </article>)}
+{filtered.map(item => {
+  const content = <>
+    <div className="work-image"><ArtworkImage item={item}/></div>
+    <div className="work-caption">
+      <h3>{item.title}</h3>
+      <p>{item.medium ? 'Medium: ' + item.medium : 'Medium not provided'}</p>
+      {mode === 'published' && statusLabels[item.status] &&
+        <small>{statusLabels[item.status]}</small>}
+    </div>
+  </>;
+  return <article key={item._id} className="work">
+    {mode === 'published' && item.slug ? (
+      <a className="work-button" href={`/artwork/${encodeURIComponent(item.slug)}`}>
+        {content}
+      </a>
+    ) : (
+      <button type="button" className="work-button" onClick={() => setSelected(item)}>
+        {content}
+      </button>
+    )}
+  </article>;
+})}
         </div>
         <div className="collection-controls" id="collections">
           <div><span className="eyebrow small">COLLECTION INDEX</span><h2>Choose a collection.</h2></div>

@@ -132,3 +132,16 @@ export function getPublishedSiteSettings(signal) {
     }
   `, null, signal);
 }
+export function getPublishedArtwork(slug, signal) {
+  return fetchJournal(`*[_type == "artwork" && slug.current == $slug][0]{
+    _id, title, "slug":slug.current,
+    medium, dimensions, year, description, status,
+    originalPrice, printPrice,
+    "collection":collection->title,
+    "imageUrl":mainImage.asset->url,
+    "alt":mainImage.alt,
+    "additionalImages":coalesce(additionalImages[defined(asset->url)][]{
+      _key, "imageUrl":asset->url, alt, crop, hotspot
+    }, [])
+  }`, slug, signal);
+}
