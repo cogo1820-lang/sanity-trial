@@ -1,11 +1,12 @@
 import React, {useEffect, useState} from 'react';
 import {getPublishedPage} from './data.js';
 import PageBlocks from './PageBlocks.jsx';
+import {usePageSeo} from './usePageSeo.js';
 
 export default function PageView({slug}) {
   const [page, setPage] = useState(null);
   const [state, setState] = useState('loading');
-
+usePageSeo(state === 'ready' ? page : null);
   useEffect(() => {
     const controller = new AbortController();
     setState('loading');

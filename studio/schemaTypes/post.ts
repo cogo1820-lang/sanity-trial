@@ -5,6 +5,7 @@ export const post = defineType({
   title: 'Journal post',
   type: 'document',
   fields: [
+    defineField({name: 'seo', title: 'SEO & Social Sharing', type: 'seo'}),
     defineField({
       name: 'title', type: 'string',
       validation: rule => rule.required(),

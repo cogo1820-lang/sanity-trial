@@ -5,6 +5,7 @@ export const artwork = defineType({
   title: 'Artwork',
   type: 'document',
   fields: [
+    defineField({name: 'seo', title: 'SEO & Social Sharing', type: 'seo'}),
     defineField({
       name: 'title',
       title: 'Title',

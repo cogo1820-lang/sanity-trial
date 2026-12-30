@@ -1,11 +1,12 @@
 import React, {useEffect, useState} from 'react';
 import {ArtworkViews} from './App.jsx';
 import {getPublishedArtwork, statusLabels} from './data.js';
+import {usePageSeo} from './usePageSeo.js';
 
 export default function ArtworkView({slug}) {
   const [work, setWork] = useState(null);
   const [state, setState] = useState('loading');
-
+usePageSeo(state === 'ready' ? work : null);
   useEffect(() => {
     const controller = new AbortController();
     setState('loading');

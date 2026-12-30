@@ -60,6 +60,11 @@ export const statusLabels = {
 };
 export async function getPublishedPage(slug, signal) {
   const query = `*[_type == "page" && slug.current == $slug][0]{
+  seo{
+  title, description,
+  "imageUrl":shareImage.asset->url,
+  "alt":shareImage.alt
+},
   title, heading, intro,
   sections[]{_key, heading, body},
   contentBlocks[]{
@@ -118,6 +123,11 @@ export function getPublishedPosts(signal) {
 
 export function getPublishedPost(slug, signal) {
   return fetchJournal(`*[_type == "post" && slug.current == $slug][0]{
+    seo{
+  title, description,
+  "imageUrl":shareImage.asset->url,
+  "alt":shareImage.alt
+},
     title, excerpt, publishedAt,
     "imageUrl":coverImage.asset->url, "alt":coverImage.alt,
     body[]{..., _type == "image" => {"imageUrl":asset->url}}
@@ -134,6 +144,11 @@ export function getPublishedSiteSettings(signal) {
 }
 export function getPublishedArtwork(slug, signal) {
   return fetchJournal(`*[_type == "artwork" && slug.current == $slug][0]{
+    seo{
+  title, description,
+  "imageUrl":shareImage.asset->url,
+  "alt":shareImage.alt
+},
     _id, title, "slug":slug.current,
     medium, dimensions, year, description, status,
     originalPrice, printPrice,

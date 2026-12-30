@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {PortableText} from '@portabletext/react';
 import {getPublishedPosts, getPublishedPost, formatImage} from './data.js';
+import {usePageSeo} from './usePageSeo.js';
 
 function Photo({item, small = false}) {
   const url = formatImage(item.imageUrl);
@@ -19,7 +20,7 @@ const components = {
 export default function JournalView({slug}) {
   const [data, setData] = useState(null);
   const [state, setState] = useState('loading');
-
+usePageSeo(slug && state === 'ready' ? data : null, slug ? 'article' : 'website');
   useEffect(() => {
     const controller = new AbortController();
     setState('loading');
