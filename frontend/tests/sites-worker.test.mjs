@@ -66,3 +66,27 @@ test("emits the files required by Sites packaging", async () => {
   await access(new URL("../dist/server/index.js", import.meta.url));
   await access(new URL("../dist/.openai/hosting.json", import.meta.url));
 });
+
+test('artwork routes return metadata and honest HTTP status', async (t) => {
+  const shell = '<html><head><title>Archive</title><meta name="description" content="Default"><meta name="robots" content="noindex,nofollow"></head><body></body></html>';
+  const env = {ASSETS: {fetch: async request =>
+    new URL(request.url).pathname === '/index.html'
+      ? new Response(shell) : new Response('missing', {status: 404})
+  }};
+  t.mock.method(globalThis, 'fetch', async url => {
+    const slug = JSON.parse(new URL(url).searchParams.get('$slug'));
+    if (slug === 'unavailable') return new Response('', {status: 503});
+    return Response.json({result: slug === 'walnut'
+      ? {title: 'Walnut & Oak', description: 'A test bowl'} : null});
+  });
+  const request = slug => new Request(`https://example.test/artwork/${slug}`,
+    {headers: {accept: 'text/html'}});
+  const found = await worker.fetch(request('walnut'), env);
+  const html = await found.text();
+  assert.equal(found.status, 200);
+  assert.ok(html.includes('<title>Walnut &amp; Oak | Desktop Zombie</title>'));
+  assert.ok(html.includes('noindex,nofollow'));
+  assert.equal((html.match(/name="description"/g) || []).length, 1);
+  assert.equal((await worker.fetch(request('missing'), env)).status, 404);
+  assert.equal((await worker.fetch(request('unavailable'), env)).status, 503);
+});

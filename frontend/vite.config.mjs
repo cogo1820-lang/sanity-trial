@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import {getRouteSeo, injectRouteSeo} from './worker/routeSeo.js';
 
 export default defineConfig({
   build: {
@@ -28,5 +29,21 @@ export default defineConfig({
       clientFiles: ["./src/main.jsx"],
     },
   },
-  plugins: [react()],
+plugins: [react(), {
+  name: 'dtz-route-seo',
+  apply: 'serve',
+  async transformIndexHtml(html, context) {
+    try {
+      const pathname = new URL(
+        context.originalUrl || context.path,
+        'http://localhost'
+      ).pathname;
+      const route = await getRouteSeo(pathname);
+      return route ? injectRouteSeo(html, route) : html;
+    } catch (error) {
+      console.warn('Route SEO unavailable:', error.message);
+      return html;
+    }
+  }
+}],
 });
