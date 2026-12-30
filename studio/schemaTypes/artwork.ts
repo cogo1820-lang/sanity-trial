@@ -80,6 +80,19 @@ export const artwork = defineType({
       rows: 4,
     }),
     defineField({
+  name: 'technique',
+  title: 'Technique',
+  type: 'string',
+  description: 'How the piece was made, e.g. woodturning, carving or wet molding.',
+}),
+defineField({
+  name: 'processNotes',
+  title: 'Process & artistic intent',
+  type: 'text',
+  rows: 6,
+  description: 'Tell visitors what inspired the piece and how you shaped or finished it.',
+}),
+    defineField({
       name: 'status',
       title: 'Status',
       type: 'string',

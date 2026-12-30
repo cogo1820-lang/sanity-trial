@@ -38,10 +38,17 @@ usePageSeo(state === 'ready' ? work : null);
             <dt>Artist</dt><dd>Cory Godnai</dd>
               {work.collection && <><dt>Collection</dt><dd>{work.collection}</dd></>}
               {work.medium && <><dt>Medium</dt><dd>{work.medium}</dd></>}
+              {work.technique && <><dt>Technique</dt><dd>{work.technique}</dd></>}
               {work.dimensions && <><dt>Dimensions</dt><dd>{work.dimensions}</dd></>}
               {work.year && <><dt>Year</dt><dd>{work.year}</dd></>}
               {statusLabels[work.status] && <><dt>Status</dt><dd>{statusLabels[work.status]}</dd></>}
             </dl>
+            {work.processNotes && (
+  <section className="artwork-story">
+    <h2>Behind the piece</h2>
+    <p style={{whiteSpace: 'pre-wrap'}}>{work.processNotes}</p>
+  </section>
+)}
           </div>
         </article>
       )}

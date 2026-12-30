@@ -113,3 +113,14 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.artwork-story {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--line);
+
+}
+.artwork-page .artwork-story h2 {
+  font-size: clamp(16px, 18px, 20px);
+  margin: 0 0 12px;
+  font-weight:300;
+}

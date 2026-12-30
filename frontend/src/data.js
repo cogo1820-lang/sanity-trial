@@ -150,7 +150,7 @@ export function getPublishedArtwork(slug, signal) {
   "alt":shareImage.alt
 },
     _id, title, "slug":slug.current,
-    medium, dimensions, year, description, status,
+medium, dimensions, year, description, technique, processNotes, status,
     originalPrice, printPrice,
     "collection":collection->title,
     "imageUrl":mainImage.asset->url,
