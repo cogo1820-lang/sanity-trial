@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {ArtworkViews} from './App.jsx';
+import {ArtworkViews, ArtworkImage} from './App.jsx';
 import {getPublishedArtwork, statusLabels} from './data.js';
 import {usePageSeo} from './usePageSeo.js';
 
@@ -52,6 +52,27 @@ usePageSeo(state === 'ready' ? work : null);
           </div>
         </article>
       )}
+      {state === 'ready' && work?.related?.length > 0 && (
+  <section className="related-artworks" aria-labelledby="related-heading">
+    <div className="section-heading">
+      <h2 id="related-heading">More from this collection <span>//</span></h2>
+      <div className="heading-rule"></div>
+    </div>
+    <div className="works-grid">
+      {work.related.map(item => (
+        <article className="work" key={item._id}>
+          <a className="work-button" href={`/artwork/${encodeURIComponent(item.slug)}`}>
+            <div className="work-image"><ArtworkImage item={item} width={600} /></div>
+            <div className="work-caption">
+              <h3>{item.title}</h3>
+              {item.medium && <p>{item.medium}</p>}
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
     </main>
   );
 }

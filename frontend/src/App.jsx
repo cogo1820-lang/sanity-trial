@@ -4,8 +4,7 @@ import {demoArtworks,getPublishedGallery,formatImage,statusLabels} from './data.
 import {getArtworkViews} from './artwork-views.js';
 
 
-function ArtworkImage({item,detail = false,width = 1000,decorative = false}) {
-  const url=formatImage(item.imageUrl,width);
+export function ArtworkImage({item,detail = false,width = 1000,decorative = false}) {  const url=formatImage(item.imageUrl,width);
   if (!url) return <div className="image-unavailable" role="img" aria-label="Artwork image not yet provided">Image not provided</div>;
   return <img src={url} alt={decorative ? '' : item.alt || ''} loading={detail ? 'eager' : 'lazy'} decoding="async" />;
 }

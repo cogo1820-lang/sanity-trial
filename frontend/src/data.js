@@ -155,6 +155,19 @@ medium, dimensions, year, description, technique, processNotes, status,
     "collection":collection->title,
     "imageUrl":mainImage.asset->url,
     "alt":mainImage.alt,
+    
+    "related": *[
+  _type == "artwork" &&
+  _id != ^._id &&
+  defined(collection._ref) &&
+  collection._ref == ^.collection._ref &&
+  defined(slug.current) &&
+  !(title match "test*")
+] | order(featured desc, sortOrder asc, title asc)[0...3]{
+  _id, title, "slug": slug.current, medium,
+  "imageUrl": mainImage.asset->url,
+  "alt": mainImage.alt
+},
     "additionalImages":coalesce(additionalImages[defined(asset->url)][]{
       _key, "imageUrl":asset->url, alt, crop, hotspot
     }, [])
